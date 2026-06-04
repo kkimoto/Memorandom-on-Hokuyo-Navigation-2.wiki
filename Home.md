@@ -1,4 +1,4 @@
-Hokuyo Navigation 2 を jazzy で動かすためのメモ<br>
+Hokuyo Navigation 2 を jazzy で動かすためのメモ<br>地図の変換ができるところまで<br>
   https://github.com/Hokuyo-aut/hokuyo_navigation2<br>
   Hokuyo Navigation2 はここ。<br>
   https://github.com/Hokuyo-aut/hokuyo_navigation2 <br>
