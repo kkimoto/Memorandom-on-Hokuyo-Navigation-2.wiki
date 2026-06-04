@@ -147,7 +147,10 @@ src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/CMakeLists.txt
 #  )
 #endif()
 ```
+全体のビルド
 
+```
 colcon build
 colcon build --symlink-install --packages-select hokuyo_navigation2 lio_nav2_bringup simple_fastlio_localization
 
+```
