@@ -148,6 +148,24 @@ src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/CMakeLists.txt
 #endif()
 ```
 <br><br>
+
+修正2<br>
+ファイルを開く
+```
+/home/kimoto/ros2_workspace/hnav2/src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/src/overlay_image_display.cpp
+```
+cv_bridge/cv_bridge.h を cv_bridge/cv_bridge.hpp にする。<br>
+修正前
+```
+#include <cv_bridge/cv_bridge.h>
+```
+修正後
+```
+//#include <cv_bridge/cv_bridge.h>
+#include <cv_bridge/cv_bridge.hpp>
+```
+
+<br><br>
 全体のビルド
 
 ```
