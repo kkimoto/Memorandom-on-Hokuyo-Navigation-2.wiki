@@ -147,6 +147,26 @@ src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/CMakeLists.txt
 #  )
 #endif()
 ```
+
+修正追加
+```
+src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/CMakeLists.txt
+```
+の 113 行目<br>
+誤
+```
+  ### ViewController
+  # src/view_controller/tablet_view_controller.cpp )
+```
+正 (閉じカッコをコメントの外にだす)
+```
+  ### ViewController
+  # src/view_controller/tablet_view_controller.cpp 
+)
+```
+
+
+<br><br>
 全体のビルド
 
 ```
