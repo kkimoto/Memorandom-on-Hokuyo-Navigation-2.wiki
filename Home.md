@@ -1,13 +1,12 @@
-Welcome to the Memorandom-on-Hokuyo-Navigation-2 wiki!
-
 Hokuyo Navigation 2 を jazzy で動かすためのメモ<br>
-  Hokuyo Navigation2 はここ。   <br>
-https://github.com/Hokuyo-aut/hokuyo_navigation2
+  https://github.com/Hokuyo-aut/hokuyo_navigation2<br>
+  Hokuyo Navigation2 はここ。<br>
+  https://github.com/Hokuyo-aut/hokuyo_navigation2 <br>
 
-Install ROS2 Jazzy
-  Follow the jazzy installation page.
-  ROS2 Jazzy の公式ページに従って Jazzy をインストールします。
-  https://docs.ros.org/en/jazzy/Installation.html 
+Install ROS2 Jazzy<br>
+  Follow the jazzy installation page.<br>
+  ROS2 Jazzy の公式ページに従って Jazzy をインストールします。<br>
+  https://docs.ros.org/en/jazzy/Installation.html
 
 ```
 locale  # check for UTF-8
@@ -33,3 +32,4 @@ sudo apt upgrade
 
 sudo apt install ros-jazzy-desktop
 ```
+
