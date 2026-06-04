@@ -31,5 +31,6 @@ sudo apt update
 sudo apt upgrade
 
 sudo apt install ros-jazzy-desktop
+source /opt/ros/jazzy/setup.bash
 ```
 
