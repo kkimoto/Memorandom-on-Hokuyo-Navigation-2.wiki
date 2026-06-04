@@ -33,4 +33,121 @@ sudo apt upgrade
 sudo apt install ros-jazzy-desktop
 source /opt/ros/jazzy/setup.bash
 ```
+<br>
+<br>
+
+rosdep を使うために ROS2 インストール後に最初にやっておく。
+```
+sudo rosdep init
+rosdep update
+```
+<br>
+<br>
+
+ROS2 では Python の環境は Ubuntu の python3-* パッケージをインストールします。<br>
+パッケージがない場合には uv や pip を使います。<br>
+その場合でもシステムとユーザとユーザ仮想環境の選択肢があります。<br>
+ここでは uv でユーザの ~/.local にインストールします。<br>
+uv のインストール
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+source ~/.local/bin/env
+```
+<br>
+<br>
+
+先に必要なパッケージを入れておきます。<br>
+オリジナルの Humble ではソースコードからインストールしていますが、Jazzy では
+パッケージで大丈夫です。
+``
+sudo apt install libproj-dev
+sudo apt install libpcl-dev
+```
+<br>
+<br>
+
+Hokuyou Navigation 2 のインストール<br>
+directory は ~/ros2_workspace/hnav2 としますが名前は適宜変えてください。
+
+```
+mkdir ros2_workspace
+cd    ros2_workspace
+mkdir hnav2
+cd    hnav2
+mkdir src
+cd    src
+git clone https://github.com/Hokuyo-aut/hokuyo_rsf.git
+git clone --recursive https://github.com/Hokuyo-aut/hokuyo_navigation2.git
+cd ..
+rosdep update
+rosdep install --from-paths src/hokuyo_navigation2 --ignore-src -r -y
+# またはこちら(Ubuntu 24.04 以外を使っている場合）
+# rosdep install --from-paths src/hokuyo_navigation2 --ignore-src -r -y --rosdistro jazzy --os=ubuntu:noble
+cd ..
+```
+<br>
+<br>
+
+追加インストール install additional packages from APT.<br>
+rosdep の操作でですでに入っている場合もあります。
+```
+sudo apt install -y ros-jazzy-tf-transformations ros-jazzy-joint-state-publisher ros-jazzy-robot-state-publisher
+sudo apt install -y python3-flask python3-cbor2 apt search python3-gevent python3-gevent-websocket python3-matplotlib
+sudo apt install -y python3-numpy python3-pathos python3-pillow python3-pymongo python3-pyproj python3-pyqt5 python3-pyqt5.sip
+sudo apt install -y python3-pytest  python3-recommonmark python3-scipy python3-setuptools python3-simplejson
+sudo apt install -y python3-six python3-tornado python3-transforms3d python3-twisted python3-tqdm python3-ujson
+sudo apt install -y python3-waitress python3-websockets
+```
+<br>
+<br>
+
+ROS2 システムと自分の Python 環境を混在させるために仮想環境を作ってインストールします。
+仮想環境を保存する directory はわかりやすいように myenv にしてます。好みで変えてください。
+
+```
+uv venv myenv --system-site-packages
+. myenv/bin/activate
+uv pip install ahrs
+uv pip install flask-sockets
+uv pip install open3d
+uv pip install pyridescence
+```
+<br>
+<br>
+
+ROSでビルドしてくれない hokuyo_slam_ros2 を予めつくります。
+```
+cd ~/ros2_workspace/hnav2/src/hokuyo_navigation2/hokuyo_slam_ros2
+cmake -S . -B build 
+cmake --build build
+cd ../../..
+pwd
+# <home>/ros2_workspace/hnav2
+```
+<br>
+<br>
+
+全体をビルドする前にファイルを修正します。<br>
+次の２つのファイルのif (NOT WIN32) から始まる4行または5行をコメントアウトしてください。
+```
+src/hokuyo_navigation2/jsk_visualization/jsk_topic_tools/CMakeLists.txt
+src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/CMakeLists.txt
+```
+コメントにしたところ
+```
+#if (NOT WIN32)
+#  ament_environment_hooks(
+#    "${ament_cmake_package_templates_ENVIRONMENT_HOOK_LIBRARY_PATH}")
+#endif()
+```
+```
+#if (NOT WIN32)
+#  ament_environment_hooks(
+#    "${ament_cmake_package_templates_ENVIRONMENT_HOOK_LIBRARY_PATH}"
+#  )
+#endif()
+```
+
+colcon build
+colcon build --symlink-install --packages-select hokuyo_navigation2 lio_nav2_bringup simple_fastlio_localization
 
