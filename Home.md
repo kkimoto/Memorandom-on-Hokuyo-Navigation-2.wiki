@@ -4,9 +4,9 @@ Hokuyo Navigation 2 を jazzy で動かすためのメモ<br>
 https://github.com/Hokuyo-aut/hokuyo_navigation2
 
 # Install ROS2 Jazzy
-#  Follow the jazzy installation page.
-#  ROS2 Jazzy の公式ページに従って Jazzy をインストールします。
-#  https://docs.ros.org/en/jazzy/Installation.html
+#  Follow the jazzy installation page. 
+#  ROS2 Jazzy の公式ページに従って Jazzy をインストールします。 
+#  https://docs.ros.org/en/jazzy/Installation.html 
 
 ```
 locale  # check for UTF-8
