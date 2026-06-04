@@ -168,7 +168,7 @@ cv_bridge/cv_bridge.h を cv_bridge/cv_bridge.hpp にする。<br>
 修正3<br>
 ファイルを開く
 ```
-src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/src/overlay_image_display.cpp
+src/hokuyo_navigation2/hokuyo_navigation2/src/pointcloud_transform_for_loc.cpp
 ```
 tf2_sensor_msgs/tf2_sensor_msgs.h を tf2_sensor_msgs/tf2_sensor_msgs.hpp にする。<br>
 修正前
