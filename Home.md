@@ -187,6 +187,10 @@ tf2_sensor_msgs/tf2_sensor_msgs.h を tf2_sensor_msgs/tf2_sensor_msgs.hpp にす
 全体のビルド
 
 ```
+mkdir src/hokuyo_navigation2/hokuyo_navigation2/map
+mkdir src/hokuyo_navigation2/hokuyo_navigation2/rosbag
+mkdir src/hokuyo_navigation2/hokuyo_navigation2/waypoints
+
 colcon build
 colcon build --symlink-install --packages-select hokuyo_navigation2 lio_nav2_bringup simple_fastlio_localization
 
