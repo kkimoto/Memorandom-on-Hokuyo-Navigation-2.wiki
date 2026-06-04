@@ -96,7 +96,7 @@ sudo apt install -y python3-flask python3-cbor2 apt search python3-gevent python
 sudo apt install -y python3-numpy python3-pathos python3-pillow python3-pymongo python3-pyproj python3-pyqt5 python3-pyqt5.sip
 sudo apt install -y python3-pytest  python3-recommonmark python3-scipy python3-setuptools python3-simplejson
 sudo apt install -y python3-six python3-tornado python3-transforms3d python3-twisted python3-tqdm python3-ujson
-sudo apt install -y python3-waitress python3-websockets
+sudo apt install -y python3-waitress python3-websockets xdotool
 ```
 <br>
 <br>
