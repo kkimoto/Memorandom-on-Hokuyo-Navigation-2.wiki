@@ -164,8 +164,26 @@ cv_bridge/cv_bridge.h を cv_bridge/cv_bridge.hpp にする。<br>
 //#include <cv_bridge/cv_bridge.h>
 #include <cv_bridge/cv_bridge.hpp>
 ```
-
 <br><br>
+修正3<br>
+ファイルを開く
+```
+src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/src/overlay_image_display.cpp
+```
+tf2_sensor_msgs/tf2_sensor_msgs.h を tf2_sensor_msgs/tf2_sensor_msgs.hpp にする。<br>
+修正前
+```
+#include <tf2_sensor_msgs/tf2_sensor_msgs.h>
+```
+修正後
+```
+//#include <tf2_sensor_msgs/tf2_sensor_msgs.h>
+#include <tf2_sensor_msgs/tf2_sensor_msgs.hpp>
+```
+<br><br>
+
+
+
 全体のビルド
 
 ```
