@@ -1,4 +1,4 @@
-Hokuyo Navigation 2 を jazzy で動かすためのメモ<br>地図の変換ができるところまで<br>
+Hokuyo Navigation 2 を jazzy で動かすためのメモ<br>
   https://github.com/Hokuyo-aut/hokuyo_navigation2<br>
   Hokuyo Navigation2 はここ。<br>
   https://github.com/Hokuyo-aut/hokuyo_navigation2 <br>
@@ -47,11 +47,11 @@ rosdep update
 ROS2 では Python の環境は Ubuntu の python3-* パッケージをインストールします。<br>
 パッケージがない場合には uv や pip を使います。<br>
 その場合でもシステムとユーザとユーザ仮想環境の選択肢があります。<br>
-ここでは uv でユーザの ~/.local にインストールします。<br>
+ここでは uv で仮想環境 myenv を作ります。<br>
+
 uv のインストール
 ```
-curl -LsSf https://astral.sh/uv/install.sh | sh
-source ~/.local/bin/env
+curl -LsSf https://astral.sh/uv/install.sh |sh
 ```
 <br>
 <br>
@@ -96,15 +96,20 @@ sudo apt install -y python3-flask python3-cbor2 apt search python3-gevent python
 sudo apt install -y python3-numpy python3-pathos python3-pillow python3-pymongo python3-pyproj python3-pyqt5 python3-pyqt5.sip
 sudo apt install -y python3-pytest  python3-recommonmark python3-scipy python3-setuptools python3-simplejson
 sudo apt install -y python3-six python3-tornado python3-transforms3d python3-twisted python3-tqdm python3-ujson
-sudo apt install -y python3-waitress python3-websockets xdotool
+sudo apt install -y python3-waitress python3-websockets
+sudo apt install -y xdotool
 ```
 <br>
 <br>
 
 ROS2 システムと自分の Python 環境を混在させるために仮想環境を作ってインストールします。
 仮想環境を保存する directory はわかりやすいように myenv にしてます。好みで変えてください。
+システムの Python とシステムにない Python パッケージを共存させるために
+python3-full をインストールしておき、仮想環境をさくせいするときに
+オプション --system-site-packages を指定します。
 
 ```
+sudo apt install python3-full
 uv venv myenv --system-site-packages
 . myenv/bin/activate
 uv pip install ahrs
@@ -131,6 +136,8 @@ pwd
 次の２つのファイルのif (NOT WIN32) から始まる4行または5行をコメントアウトしてください。
 ```
 src/hokuyo_navigation2/jsk_visualization/jsk_topic_tools/CMakeLists.txt
+```
+```
 src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/CMakeLists.txt
 ```
 コメントにしたところ
@@ -147,12 +154,15 @@ src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/CMakeLists.txt
 #  )
 #endif()
 ```
-<br><br>
+<br>
+<br>
 
-修正2<br>
-ファイルを開く
+jazzy でヘッダファイルの拡張子が .h から .hpp になっているファイルがありますので
+インクルードしている側を修正します。
+<br>
+ファイル1
 ```
-/home/kimoto/ros2_workspace/hnav2/src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/src/overlay_image_display.cpp
+src/hokuyo_navigation2/jsk_visualization/jsk_rviz_plugins/src/overlay_image_display.cpp
 ```
 cv_bridge/cv_bridge.h を cv_bridge/cv_bridge.hpp にする。<br>
 修正前
@@ -165,8 +175,8 @@ cv_bridge/cv_bridge.h を cv_bridge/cv_bridge.hpp にする。<br>
 #include <cv_bridge/cv_bridge.hpp>
 ```
 <br><br>
-修正3<br>
-ファイルを開く
+
+ファイル2
 ```
 src/hokuyo_navigation2/hokuyo_navigation2/src/pointcloud_transform_for_loc.cpp
 ```
@@ -182,7 +192,29 @@ tf2_sensor_msgs/tf2_sensor_msgs.h を tf2_sensor_msgs/tf2_sensor_msgs.hpp にす
 ```
 <br><br>
 
+追加修正として、rosbridge_suite は apt パッケージを使います。
+```
+cd ~/ros2_workspace/hnav2/src/hokuyo_navigation2
+rm -rf rosbridge_suite
+sudo apt install ros-jazzy-rosbridge-server
+```
+<br><br>
 
+rosbrige 関連の修正の続き。
+```
+~/ros2_workspace/hnav2/src/.../vizanti_server/CMakeLists.txt
+```
+つぎのように書き換え
+<br>NG
+```
+find_package(rosbridge_suite REQUIRED)
+```
+<br>OK
+```
+find_package(rosbridge_server REQUIRED)
+find_package(rosbridge_library REQUIRED)
+find_package(rosapi REQUIRED)
+```
 
 全体のビルド
 
@@ -190,8 +222,47 @@ tf2_sensor_msgs/tf2_sensor_msgs.h を tf2_sensor_msgs/tf2_sensor_msgs.hpp にす
 mkdir src/hokuyo_navigation2/hokuyo_navigation2/map
 mkdir src/hokuyo_navigation2/hokuyo_navigation2/rosbag
 mkdir src/hokuyo_navigation2/hokuyo_navigation2/waypoints
-
 colcon build
 colcon build --symlink-install --packages-select hokuyo_navigation2 lio_nav2_bringup simple_fastlio_localization
 
+```
+
+<br><br>
+
+
+実行時に問題になる箇所の修正。humble としていている部分は jazzy にする。
+<br>
+ファイル
+```
+./src/hokuyo_navigation2/hokuyo_navigation2/scripts/setup_ros_env.sh
+```
+ humble を jazzy に書き換える。
+```
+#source /opt/ros/humble/setup.bash
+source /opt/ros/jazzy/setup.bash
+```
+<br>
+<br>
+
+us pip instlal で、numpy 2 が入っていたら削除する。python3-numpy の方を使う。
+こちらは numpy 1.x
+
+```
+uv pip list | egrep numpy
+uv pip uninstall numpy
+```
+<br>
+<br>
+
+
+
+実行
+```
+./src/hokuyo_navigation2/hokuyo_navigation2/scripts/start_server.sh
+```
+<br>
+
+ブラウザでアクセス
+```
+http://localhost:5050/
 ```
